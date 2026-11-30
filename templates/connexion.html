@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titre %}Connexion — Solutech Mini{% endblock %}
+
+{% block contenu %}
+<section class="ua-panneau">
+    <h1>Connexion</h1>
+    <p class="ua-intro">Saisissez vos identifiants pour ouvrir votre espace.</p>
+
+    {% if form.errors %}
+    <p class="ua-erreur" role="alert">Identifiants incorrects. Veuillez réessayer.</p>
+    {% endif %}
+
+    <form method="post" class="ua-formulaire">
+        {% csrf_token %}
+        <label for="id_username">Nom d’utilisateur</label>
+        {{ form.username }}
+        <label for="id_password">Mot de passe</label>
+        {{ form.password }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="ua-primaire">Se connecter</button>
+    </form>
+</section>
+{% endblock %}

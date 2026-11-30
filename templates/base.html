@@ -1,0 +1,43 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a17">
+    <title>{% block titre %}Solutech Mini{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="ua-header">
+        <div class="ua-container ua-bar">
+            <a class="ua-marque" href="{% url 'mini:accueil' %}">
+                <span class="ua-logo" aria-hidden="true">S</span>
+                <span>Solutech <strong>Mini</strong></span>
+            </a>
+            <nav class="ua-nav" aria-label="Navigation principale">
+                <a href="{% url 'mini:accueil' %}">Accueil</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'mini:dashboard' %}">Espace</a>
+                    {% if user.is_superuser %}
+                    <a class="ua-discret" href="{% url 'admin:index' %}">Admin Django</a>
+                    {% endif %}
+                    <form method="post" action="{% url 'mini:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="ua-lien">Déconnexion</button>
+                    </form>
+                {% else %}
+                    <a class="ua-primaire" href="{% url 'mini:login' %}">Se connecter</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="ua-container ua-main">
+        {% block contenu %}{% endblock %}
+    </main>
+
+    <footer class="ua-container ua-pied">
+        <p>Solutech Mini — socle web léger, sans données financières locales.</p>
+    </footer>
+</body>
+</html>

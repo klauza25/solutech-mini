@@ -1,44 +1,52 @@
-# Solutech Mini
+# Solutech Mini — version web
 
-Version minimaliste de l’application mobile : une coque native Android/iOS qui ouvre
-l’espace web Solutech dans une Web View. Aucune donnée n’est stockée dans l’application :
-les comptes, les rôles et les paiements restent sur le serveur.
+Petit projet Django autonome : une version web minimaliste, sans modèle financier, sans
+import de classeurs et sans écriture dans une base de production externe. Il ne remplace
+pas `academy` : il sert de socle léger pour un espace Solutech connecté.
 
-## Premier lancement
+## Ce que contient la première version
 
-1. Saisir l’adresse HTTPS du serveur Solutech, par exemple
-   `https://VOTRE-COMPTE.pythonanywhere.com`.
-2. Appuyer sur **Ouvrir Solutech** et se connecter avec son compte habituel.
+- page d’accueil publique ;
+- connexion / déconnexion avec les comptes Django ;
+- espace personnel protégé (`/espace/`) ;
+- lien discret vers l’administration Django pour les comptes `is_superuser` ;
+- interface responsive, sans dépendance JavaScript ni Tailwind.
 
-L’adresse est conservée sur l’appareil. Le bouton **Changer l’adresse** permet de la
-modifier. Un lien `?url=https://...` peut aussi préremplir le champ.
+Aucun montant n’est calculé ou affiché : cette version ne gère ni mensualités, ni frais,
+ni solde.
 
-## Construction
-
-```powershell
-npm.cmd install
-npx cap add android
-npx cap add ios
-npx cap sync
-```
-
-Pour obtenir un APK de test :
+## Démarrage en local
 
 ```powershell
-cd android
-.\gradlew.bat assembleDebug
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py createsuperuser
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-L’APK se trouve dans `android/app/build/outputs/apk/debug/app-debug.apk`.
+Ouvrir ensuite <http://127.0.0.1:8000/>. Le `migrate` ci-dessus ne concerne que la base
+locale `db.sqlite3` de ce dépôt ; elle est ignorée par Git.
 
-La compilation iOS nécessite un Mac avec Xcode : ouvrir `ios/App/App.xcworkspace`,
-signer avec l’identifiant `com.solutech.mini`, puis archiver.
+## Tests
 
-## Sécurité
+Les tests utilisent la base de test Django, jamais `db.sqlite3` :
 
-- Seules les adresses `https://` sont acceptées, sauf `localhost` / `127.0.0.1` pour les
-  essais.
-- `capacitor.config.json` autorise temporairement toute navigation (`allowNavigation: ["*"]`)
-  parce que l’adresse est choisie au premier lancement. Remplacer `["*"]` par le domaine
-  exact avant une distribution publique.
-- Les identifiants ne sont jamais enregistrés dans l’application.
+```powershell
+.\.venv\Scripts\python.exe manage.py test
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+```
+
+## Réglages
+
+Les valeurs sensibles sont lues dans l’environnement :
+
+| Variable | Rôle |
+| --- | --- |
+| `SOLUTECH_MINI_SECRET_KEY` | clé secrète Django, à fournir en production |
+| `SOLUTECH_MINI_DEBUG` | `1` en développement, `0` en production |
+| `SOLUTECH_MINI_ALLOWED_HOSTS` | noms d’hôte autorisés, séparés par des virgules |
+
+En production, fournir au minimum une clé secrète propre, `DEBUG=0` et le domaine exact
+dans `SOLUTECH_MINI_ALLOWED_HOSTS`.

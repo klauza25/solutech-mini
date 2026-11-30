@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titre %}Mon espace — Solutech Mini{% endblock %}
+
+{% block contenu %}
+<section class="ua-hero ua-hero-compact">
+    <p class="ua-oeil">Espace connecté</p>
+    <h1>Bienvenue, {{ user.username }}</h1>
+    <p class="ua-intro">Votre session est active. Cette version ne présente aucune donnée financière.</p>
+</section>
+
+<section class="ua-grille">
+    <article class="ua-carte">
+        <h2>Mon compte</h2>
+        <dl class="ua-donnees">
+            <dt>Identifiant</dt><dd>{{ user.username }}</dd>
+            <dt>Adresse e-mail</dt><dd>{{ user.email|default:"—" }}</dd>
+            <dt>Dernière connexion</dt><dd>{{ user.last_login|date:"d/m/Y H:i"|default:"—" }}</dd>
+        </dl>
+    </article>
+    <article class="ua-carte">
+        <h2>Accès rapides</h2>
+        <div class="ua-actions ua-actions-col">
+            {% if user.is_superuser %}
+            <a class="ua-primaire" href="{% url 'admin:index' %}">Admin Django</a>
+            {% endif %}
+            <a class="ua-secondaire" href="{% url 'mini:accueil' %}">Retour à l’accueil</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

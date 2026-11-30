@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block titre %}Accueil — Solutech Mini{% endblock %}
+
+{% block contenu %}
+<section class="ua-hero">
+    <p class="ua-oeil">Version web minimale</p>
+    <h1>Bienvenue sur <span>Solutech Mini</span></h1>
+    <p class="ua-intro">
+        Un espace web léger pour accéder à votre compte. Aucun montant n’est calculé
+        ni enregistré par cette application.
+    </p>
+    <div class="ua-actions">
+        {% if user.is_authenticated %}
+            <a class="ua-primaire" href="{% url 'mini:dashboard' %}">Ouvrir mon espace</a>
+        {% else %}
+            <a class="ua-primaire" href="{% url 'mini:login' %}">Se connecter</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="ua-grille">
+    <article class="ua-carte">
+        <h2>Connexion simple</h2>
+        <p>Utilisez le compte fourni par votre établissement. Les sessions sont gérées par Django.</p>
+    </article>
+    <article class="ua-carte">
+        <h2>Administration</h2>
+        <p>Le superutilisateur dispose d’un accès discret à l’administration Django.</p>
+    </article>
+    <article class="ua-carte">
+        <h2>Pas de données locales</h2>
+        <p>Ce projet ne contient aucun modèle financier et n’écrit dans aucun classeur.</p>
+    </article>
+</section>
+{% endblock %}
