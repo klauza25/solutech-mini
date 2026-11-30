@@ -1,0 +1,18 @@
+{
+  "name": "solutech-mini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application mobile minimale Solutech (coque WebView, données sur le serveur).",
+  "scripts": {
+    "sync": "cap sync",
+    "add:android": "cap add android",
+    "add:ios": "cap add ios",
+    "build:android": "cap build android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}

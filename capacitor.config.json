@@ -1,0 +1,9 @@
+{
+  "appId": "com.solutech.mini",
+  "appName": "Solutech Mini",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["*"]
+  }
+}
